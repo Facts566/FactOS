@@ -1,4 +1,4 @@
-FILES = kernel.c
+FILES = kernel.c stdio.c
 CFLAGS = -m32 -ffreestanding -nostdlib -Wall
 LDFLAGS = -m elf_i386 -T linker.ld
 
