@@ -1,13 +1,17 @@
 #include "stdio.h"
 
+// Videomemory address 
 volatile char* vga = (char*)VIDEOMEMORY_ADDRESS;
 
+// Characters and colors buffers
 char display[CONSOLE_LINES][CONSOLE_SYMBOLS];
 char colors[CONSOLE_LINES][CONSOLE_SYMBOLS];
 
+// The position of the next character
 int cursor_x = 0;
 int cursor_y = 0;
 
+// Clear background function
 void clear(void) {
     for(int y = 0; y < CONSOLE_LINES; y++) {
         for(int x = 0; x < CONSOLE_SYMBOLS; x++) {
@@ -19,6 +23,7 @@ void clear(void) {
     cursor_y = 0;
 }
 
+// Vga loading from buffers function
 void flush(void) {
     for(int y = 0; y < CONSOLE_LINES; y++) {
         for(int x = 0; x < CONSOLE_SYMBOLS; x++) {
@@ -29,6 +34,7 @@ void flush(void) {
     }
 }
 
+// Print character function
 void put_char(char c) {
     if(c == '\n') {
         cursor_x = 0;
@@ -48,6 +54,7 @@ void put_char(char c) {
     }
 }
 
+// Print string function
 void print(const char* msg) {
     int i = 0;
     while(msg[i] != '\0') {
@@ -57,11 +64,13 @@ void print(const char* msg) {
     flush();
 }
 
+// Print string with new line function
 void println(const char* msg) {
     print(msg);
     print("\n");
 }
 
+// Processor stop function
 void end(void) {
     while(1) {
         __asm__("hlt");
