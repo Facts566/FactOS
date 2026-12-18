@@ -1,18 +1,18 @@
 #include "stdio.h"
 
-volatile char* vga = (char*)0xB8000;
+volatile char* vga = (char*)VIDEOMEMORY_ADDRESS;
 
-char display[25][80];
-char colors[25][80];
+char display[CONSOLE_LINES][CONSOLE_SYMBOLS];
+char colors[CONSOLE_LINES][CONSOLE_SYMBOLS];
 
 int cursor_x = 0;
 int cursor_y = 0;
 
 void clear(void) {
-    for(int y = 0; y < 25; y++) {
-        for(int x = 0; x < 80; x++) {
+    for(int y = 0; y < CONSOLE_LINES; y++) {
+        for(int x = 0; x < CONSOLE_SYMBOLS; x++) {
             display[y][x] = ' ';
-            colors[y][x] = 0x0F;
+            colors[y][x] = WHITE;
         }
     }
     cursor_x = 0;
@@ -20,9 +20,9 @@ void clear(void) {
 }
 
 void flush(void) {
-    for(int y = 0; y < 25; y++) {
-        for(int x = 0; x < 80; x++) {
-            int idx = (y * 80 + x) * 2;
+    for(int y = 0; y < CONSOLE_LINES; y++) {
+        for(int x = 0; x < CONSOLE_SYMBOLS; x++) {
+            int idx = (y * CONSOLE_SYMBOLS + x) * 2;
             vga[idx] = display[y][x];
             vga[idx+1] = colors[y][x];
         }
@@ -38,12 +38,12 @@ void put_char(char c) {
         cursor_x++;
     }
 
-    if(cursor_x >= 80) {
+    if(cursor_x >= CONSOLE_SYMBOLS) {
         cursor_x = 0;
         cursor_y++;
     }
 
-    if(cursor_y >= 25) {
+    if(cursor_y >= CONSOLE_LINES) {
         cursor_y = 24;
     }
 }
