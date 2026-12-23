@@ -1,5 +1,5 @@
 FILES = kernel.c stdio.c
-CFLAGS = -m32 -ffreestanding -nostdlib -Wall
+CFLAGS = -m32 -ffreestanding -nostdlib -Wall -fno-stack-protector
 LDFLAGS = -m elf_i386 -T linker.ld
 
 OBJS = obj_files/boot.o $(patsubst %.c,obj_files/%.o,$(FILES))

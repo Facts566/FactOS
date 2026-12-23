@@ -10,8 +10,9 @@
 // Define functions
 void clear(void);
 void flush(void);
-void put_char(char c);
+void put_char(const char c);
 void print(const char* msg);
+void print_int(int num);
 void println(const char* msg);
 void end(void);
 

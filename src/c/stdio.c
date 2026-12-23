@@ -64,6 +64,35 @@ void print(const char* msg) {
     flush();
 }
 
+// Print int function
+void print_int(int num) {
+    int is_negative = 0;
+    int i = 0;
+    char nums_buffer[11];
+
+    if (num == 0) {
+        put_char('0');
+        return;
+    }
+
+    if (num < 0) {
+        is_negative = 1;
+        num = -num;
+    }
+
+    if (is_negative) put_char('-');
+
+    while(num > 0) {
+        nums_buffer[i++] = '0' + (num % 10);
+        num /= 10;
+    }
+
+    while(--i >= 0) {
+        put_char(nums_buffer[i]);
+    }
+    flush();
+}
+
 // Print string with new line function
 void println(const char* msg) {
     print(msg);
